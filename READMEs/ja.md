@@ -286,7 +286,7 @@ make test
 | `evals/check_skill.py`      | skill の約束事を assertion で                                              | 161/161    |
 | `tests/test_manifests.py`   | マニフェスト、バージョン、例の brief、翻訳、SVG、秘密情報、長いダッシュ    | 170/170    |
 | `tests/test_ticks_lint.py`  | tick ログの形式                                                            | 13/13      |
-| `tests/test_loop_status.py` | 各判定、終了コード、この README のサンプルのバイト一致                     | 62/62      |
+| `tests/test_loop_status.py` | 各判定、終了コード、この README のサンプルのバイト一致                     | 68/68      |
 | `tests/test_no_network.py`  | 同梱スクリプトがネットワークモジュールを読み込まず、curl も wget も呼ばない | 18/18      |
 | `tests/test_dated_facts.py` | 古いバージョンで確認した `/loop` の事実は、どこでもそのバージョンを書く    | 5/5        |
 | `evals/loop_line_lint.py`   | 正規の line が 8 つのルールを通る                                          | PASS       |

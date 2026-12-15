@@ -286,7 +286,7 @@ make test
 | `evals/check_skill.py`      | El contrato del skill, como aserciones                                            | 161/161   |
 | `tests/test_manifests.py`   | Manifiestos, versiones, el brief de ejemplo, traducciones, SVG, secretos, guiones | 170/170   |
 | `tests/test_ticks_lint.py`  | El formato del registro de ticks                                                  | 13/13     |
-| `tests/test_loop_status.py` | Cada veredicto, los códigos de salida y la muestra de este README, byte a byte    | 62/62     |
+| `tests/test_loop_status.py` | Cada veredicto, los códigos de salida y la muestra de este README, byte a byte    | 68/68     |
 | `tests/test_no_network.py`  | Ningún script incluido importa un módulo de red ni llama a curl o wget            | 18/18     |
 | `tests/test_dated_facts.py` | Un dato de `/loop` fechado en una versión antigua nombra esa versión en todas partes | 5/5    |
 | `evals/loop_line_lint.py`   | La línea canónica pasa las ocho reglas                                            | PASS      |

@@ -288,7 +288,7 @@ make test
 | `evals/check_skill.py`      | Le contrat du skill, en assertions                                             | 161/161  |
 | `tests/test_manifests.py`   | Manifestes, versions, brief d'exemple, traductions, SVG, secrets, tirets longs | 170/170  |
 | `tests/test_ticks_lint.py`  | Le format du journal des ticks                                                 | 13/13    |
-| `tests/test_loop_status.py` | Chaque verdict, les codes de sortie, et l'exemple du README à l'octet près     | 62/62    |
+| `tests/test_loop_status.py` | Chaque verdict, les codes de sortie, et l'exemple du README à l'octet près     | 68/68    |
 | `tests/test_no_network.py`  | Aucun script livré n'importe un module réseau ni n'appelle curl ou wget        | 18/18    |
 | `tests/test_dated_facts.py` | Un fait sur `/loop` daté d'une version plus ancienne cite cette version partout | 5/5     |
 | `evals/loop_line_lint.py`   | La ligne canonique passe les huit règles                                       | PASS     |

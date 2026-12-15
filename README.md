@@ -284,7 +284,7 @@ make test
 | `evals/check_skill.py`      | The skill's contract, as assertions                                                     | 161/161      |
 | `tests/test_manifests.py`   | Manifests, version parity, the example brief, translations, SVGs, secrets, no long dash | 170/170      |
 | `tests/test_ticks_lint.py`  | The tick log format                                                                     | 13/13        |
-| `tests/test_loop_status.py` | Each status verdict, the exit codes, and this README's sample, byte for byte           | 62/62        |
+| `tests/test_loop_status.py` | Each status verdict, the exit codes, and this README's sample, byte for byte           | 68/68        |
 | `tests/test_no_network.py`  | No shipped script imports a network module or calls curl or wget                        | 18/18        |
 | `tests/test_dated_facts.py` | A `/loop` fact dated to an older version names that version wherever it is stated      | 5/5          |
 | `evals/loop_line_lint.py`   | The canonical line passes the eight line rules                                          | PASS         |

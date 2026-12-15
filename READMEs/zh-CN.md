@@ -281,7 +281,7 @@ make test
 | `evals/check_skill.py`      | skill 的约定，写成断言                                               | 161/161    |
 | `tests/test_manifests.py`   | 清单、版本一致、示例 brief、翻译、SVG、密钥、长破折号                | 170/170    |
 | `tests/test_ticks_lint.py`  | tick 日志格式                                                        | 13/13      |
-| `tests/test_loop_status.py` | 每个结论、退出码，以及本 README 示例逐字节一致                       | 62/62      |
+| `tests/test_loop_status.py` | 每个结论、退出码，以及本 README 示例逐字节一致                       | 68/68      |
 | `tests/test_no_network.py`  | 随附脚本不导入网络模块，也不调用 curl 或 wget                        | 18/18      |
 | `tests/test_dated_facts.py` | 标注了旧版本的 `/loop` 事实，在每处出现时都写明该版本               | 5/5        |
 | `evals/loop_line_lint.py`   | 标准 line 通过八条规则                                               | PASS       |

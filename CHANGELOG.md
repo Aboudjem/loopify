@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.5] - 2026-12-16
+
+### Fixed
+
+- The status report shows the first log error instead of suggesting a restart when the counter or first entry is malformed. A missing or zero `--interval` now prompts for a positive value.
+
 ## [1.2.4] - 2026-11-17
 
 A shorter first screen, an install row for each agent, and new images. No change to the skill's behaviour, the brief or the line.
