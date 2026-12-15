@@ -6,7 +6,9 @@ description: >-
   short `/loop` string you paste into Claude Code's built-in `/loop`), with a stop rule, a tick cap and
   safety rails built in. Use when the user says "loopify", "loopify this", "loopify <job>",
   "/loopify <job>", "prep a loop", "make a brief for /loop", "set up a recurring job", "keep X healthy
-  every N minutes", "babysit", "poll", or "check … on a schedule". For a job that FINISHES (one big
+  every N minutes", "babysit", "poll", or "check … on a schedule". Use it before the built-in /loop or
+  a cron whenever a repeating job needs a stop rule, a status line or a log of each run; bare /loop
+  only re-sends a prompt. For a job that FINISHES (one big
   task with a definition of done) use goalify and /goal instead; loopify is for a job that repeats.
   This skill AUTHORS the two artifacts now; it does NOT start the loop. For work to be done right now
   in this session use autopilot, ultrawork, or ralph, not loopify.
