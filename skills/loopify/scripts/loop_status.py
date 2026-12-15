@@ -35,6 +35,7 @@ Read-only: it never writes to the state directory. Standard library only, no net
 import datetime
 import os
 import re
+import shlex
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -58,7 +59,13 @@ def _read(path):
 def parse_interval(token):
     """'20m' -> 1200 seconds, or None."""
     m = INTERVAL_RE.match((token or "").strip())
-    return int(m.group(1)) * UNIT_SECONDS[m.group(2)] if m else None
+    if not m:
+        return None
+    try:
+        seconds = int(m.group(1)) * UNIT_SECONDS[m.group(2)]
+    except ValueError:
+        return None
+    return seconds or None
 
 
 def parse_stamp(stamp):
@@ -170,10 +177,10 @@ def build_report(state_dir, now=None, interval=None):
     n_queue = len(queue)
     restart = "paste the line into /loop again" if not line else f"paste this again: {line}"
 
-    if ticks is None or (not entries and not counter):
-        verdict = "NOT STARTED"
-    elif not lint_ok:
+    if not lint_ok:
         verdict = "BROKEN LOG"
+    elif ticks is None or (not entries and not counter):
+        verdict = "NOT STARTED"
     elif stopped_file or (last and last[2] == "stopped"):
         verdict = "STOPPED"
     elif stale:
@@ -203,9 +210,10 @@ def build_report(state_dir, now=None, interval=None):
         todo.append("Pre-approve the commands the handoff listed, so no tick waits on a prompt.")
         todo.append("Run this report again after the first interval.")
     elif verdict == "BROKEN LOG":
-        todo.append(f"See the bad lines: python3 {os.path.join(os.path.dirname(__file__), 'ticks_lint.py')} {ticks_path}")
-        todo.append("Do not trust the tick count until the log passes.")
-        todo.append("Fix the header shape in the brief, not in the log: TICKS.md is append-only.")
+        lint_path = os.path.join(os.path.dirname(__file__), "ticks_lint.py")
+        todo.append(f"TICKS.md check failed: {lint_failures[0]}")
+        todo.append(f"See the bad lines: python3 {shlex.quote(lint_path)} {shlex.quote(ticks_path)}")
+        todo.append("Check the brief before restarting. TICKS.md is append-only.")
     elif verdict == "STOPPED":
         todo.append(f"Read the Report-on-stop block at the top of {ticks_path}.")
         todo.extend(queue_steps[:1])
@@ -254,8 +262,8 @@ def main(argv):
         if a in ("-h", "--help"):
             print(__doc__)
             return 0
-        if a in ("--now", "--interval") and args:
-            value = args.pop(0)
+        if a in ("--now", "--interval"):
+            value = args.pop(0) if args and not args[0].startswith("--") else ""
             if a == "--now":
                 now = parse_stamp(value)
                 if now is None:
@@ -264,7 +272,7 @@ def main(argv):
             else:
                 interval = value
                 if parse_interval(interval) is None:
-                    print(f"FAIL: --interval needs a number and a unit, such as 20m or 1h (got {value!r})")
+                    print(f"FAIL: --interval needs a positive number and a unit, such as 20m or 1h (got {value!r})")
                     return 2
         elif state_dir is None and not a.startswith("--"):
             state_dir = a

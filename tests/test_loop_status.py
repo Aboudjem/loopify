@@ -10,6 +10,7 @@ Standard library only. Run: python3 tests/test_loop_status.py   (exit 0 = all pa
 """
 import datetime
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -177,6 +178,24 @@ check("lesson_label: no file says so", lesson_label(None) == "no LESSONS.md")
 # --- the command line, as a user runs it ---
 SCRIPT = os.path.join(SCRIPTS, "loop_status.py")
 EXAMPLE = os.path.join("examples", "loop-state", "pr-babysitter")
+for malformed in ("tick: ?/30\n", "", "tick: 0/30\n## tick one\n"):
+    with tempfile.TemporaryDirectory() as tmp:
+        d = state(tmp, ticks=malformed, slug="my job")
+        run = subprocess.run([sys.executable, SCRIPT, d], capture_output=True, text=True)
+        command = next((line.split("bad lines: ", 1)[1] for line in run.stdout.splitlines()
+                        if "bad lines: " in line), "")
+        check(f"invalid log {malformed!r} gives a diagnosis before any restart",
+              run.returncode == 1 and run.stdout.startswith("STATUS: BROKEN LOG")
+              and shlex.split(command) == ["python3", os.path.join(SCRIPTS, "ticks_lint.py"),
+                                           os.path.join(d, "TICKS.md")]
+              and "TICKS.md check failed:" in run.stdout
+              and "Start the loop" not in run.stdout, run.stdout)
+for args in (["--interval"], ["--interval", "0m"], ["--interval", "--now", "2026-09-01T09:50"]):
+    run = subprocess.run([sys.executable, SCRIPT, EXAMPLE, *args], cwd=ROOT, capture_output=True, text=True)
+    check(f"{args} requests a positive interval with an example",
+          run.returncode == 2 and "--interval" in run.stdout and "positive" in run.stdout
+          and "20m" in run.stdout, run.stdout)
+
 run = subprocess.run([sys.executable, SCRIPT, EXAMPLE, "--now", "2026-09-01T09:50"],
                      capture_output=True, text=True, cwd=ROOT)
 check("CLI on the shipped example exits 1 (NEEDS YOU)", run.returncode == 1, run.stdout + run.stderr)
